@@ -2,13 +2,13 @@
 
 ## Update 2026-12-25: seal logo
 
-The approved logo is now the round seal with the Torre del Homenaje, kept in `cloudnativesdq/brand-kit`. It replaces the tambora, and the specs in this change describe it. Where the text below mentions the mark, the tambora or the text lockup, this section and `tasks.md` section 10 win. The tambora sources that were in `inputs/` and `brand-kit/concepts/` are in the git history.
+The approved logo is now the round seal with the Torre del Homenaje, designed in `cloudnativesdq/brand-kit` and published in `cloudnativesdq/style-guide`. It replaces the tambora, and the specs in this change describe it. Where the text below mentions the mark, the tambora or the text lockup, this section and `tasks.md` section 10 win. The tambora sources that were in `inputs/` and `brand-kit/concepts/` are in the git history.
 
-- **Files.** The kit is private, so its files are copied, not fetched: `pnpm brand:kit <clone>` fills `brand-kit/` and `public/brand/`, then `pnpm brand:icons` writes the rasters. The old generator drew its own templates and is gone, with its `satori` dependency. `pptxgenjs` stays because the kit's slide script loads it from this repo.
-- **Navbar and footer.** `BrandLockup` places `horizontal.svg` as an image, 48px high. The name is inside the logo, so there is no text next to it and the `alt` names the link.
+- **Files.** The logo SVGs live only in the `_ds/style-guide` submodule (`assets/logo/`), which CI and Vercel already fetch for the tokens and fonts. Components import them, so Next serves them under `/_next/static/media/`. The rest of the kit is private, so `pnpm brand:kit <clone>` copies it into `brand-kit/`; `pnpm brand:icons` writes the rasters, which stay committed because browsers and search engines need fixed URLs.
+- **SVG favicon.** It is declared in `metadata.icons` from the import, because the `app/icon.svg` convention needs a copy. Setting `icons` turns off the `apple-icon` convention, so that PNG is in `public/brand/` and declared there too. The old generator drew its own templates and is gone, with its `satori` dependency. `pptxgenjs` stays because the kit's slide script loads it from this repo.
+- **Navbar and footer.** `BrandLockup` places the submodule's `horizontal.svg` as an image, 48px high. The name is inside the logo, so there is no text next to it and the `alt` names the link.
 - **Icons.** Favicon, 192/512, maskable and event placeholder use `icon.svg`, on black where they must be opaque. The apple icon is the kit's square icon. The placeholder shows the icon and not the seal because event cards scale it below 60px.
 - **Site colors and fonts stay.** The page palette, Space Grotesk and Inter, `theme-color` and the manifest colors do not change here.
-- **Style guide.** `_ds/style-guide` still documents the tambora. It is another repository and needs its own change.
 
 ## Context
 

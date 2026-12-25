@@ -29,7 +29,7 @@
 
 ## 6. Seal logo
 
-- [x] 6.1 Replace the mark and name with `public/brand/horizontal.svg` and remove the faint mark; view the home image and an inner image, and the e2e size and weight checks pass
+- [x] 6.1 Replace the mark and name with the submodule's `horizontal.svg` and remove the faint mark; view the home image and an inner image, and the e2e size and weight checks pass
 
 ## Workflow follow-up
 

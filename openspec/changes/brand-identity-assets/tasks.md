@@ -58,11 +58,11 @@
 
 ## 10. Seal logo (replaces the tambora)
 
-- [x] 10.1 Rewrite `scripts/generate-brand-kit.mjs` to copy the approved files from a clone of `cloudnativesdq/brand-kit`, run it, and rewrite `brand-kit/README.md` with the new colors, typeface and rules; remove the tambora files and `satori`
+- [x] 10.1 Rewrite `scripts/generate-brand-kit.mjs` to copy the approved kit files from a clone of `cloudnativesdq/brand-kit`, run it, and rewrite `brand-kit/README.md` with the new colors, typeface and rules; remove the tambora files and `satori`
 - [x] 10.2 Point `scripts/generate-brand-icons.mjs` at the new icon and square icon; run `pnpm brand:icons` and its self-checks pass
 - [x] 10.3 Show `horizontal.svg` in the navbar and footer through `BrandLockup.tsx`, and in the Open Graph images (see `social-preview-images`)
 - [x] 10.4 Extend the e2e tests: the navbar and footer show the new file and the old mark URLs return 404; view the home page at 1280px and 390px and the favicon at 16px and 32px
-- [ ] 10.5 Update the logo files and docs in the `cloudnativesdq/style-guide` repository, then bump the submodule here
+- [x] 10.5 Read every logo SVG from the `_ds/style-guide` submodule instead of local copies, bumped to the `main` commit that holds `assets/logo/`; no code reads the old `mark.svg`, `mark-mono.svg` or `icon.svg`
 
 ## Workflow follow-up
 

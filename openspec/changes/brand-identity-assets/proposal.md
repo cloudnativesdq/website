@@ -2,7 +2,7 @@
 
 ## Update 2026-12-25: seal logo
 
-The approved logo is now the round seal with the Torre del Homenaje, kept in `cloudnativesdq/brand-kit`. It replaces the tambora, and the specs in this change describe it. Where the text below mentions the mark, the tambora or the text lockup, this section and `tasks.md` section 10 win. The tambora sources that were in `inputs/` and `brand-kit/concepts/` are in the git history.
+The approved logo is now the round seal with the Torre del Homenaje, designed in `cloudnativesdq/brand-kit` and published in `cloudnativesdq/style-guide`. It replaces the tambora, and the specs in this change describe it. Where the text below mentions the mark, the tambora or the text lockup, this section and `tasks.md` section 10 win. The tambora sources that were in `inputs/` and `brand-kit/concepts/` are in the git history.
 
 ## Why
 

@@ -7,18 +7,18 @@ Defines the Cloud Native Santo Domingo logo, its approved variants, where the si
 ## ADDED Requirements
 
 ### Requirement: Logo source
-The site SHALL use the logo files of the `cloudnativesdq/brand-kit` repository unchanged: the round seal with the Torre del Homenaje, its horizontal version and its icon, in the CNCF colors, approved on 2026-12-25. `public/brand/horizontal.svg` and `public/brand/icon.svg` SHALL be byte-for-byte copies. No surface SHALL redraw, recolor, stretch or rotate them, and every raster brand asset SHALL be generated from kit files.
+The site SHALL read its logo SVGs from the `_ds/style-guide` submodule (`assets/logo/`), pinned to a commit on that repository's `main`, and SHALL NOT keep SVG copies. The logo is the round seal with the Torre del Homenaje, its horizontal version and its icon, approved on 2026-12-25. No surface SHALL redraw, recolor, stretch or rotate it. Every raster logo SHALL be generated from those files or from the kit's square icon.
 
-#### Scenario: Files match the kit
-- **WHEN** a reviewer compares `public/brand/horizontal.svg` and `public/brand/icon.svg` with `open-design/cloud-native-sdq/assets/` in the kit
-- **THEN** each pair is identical
+#### Scenario: One source
+- **WHEN** a reviewer lists the SVG files tracked in this repository
+- **THEN** none is a community logo, and the navbar, footer, SVG favicon and Open Graph images load theirs from `_ds/style-guide/assets/logo/`
 
 #### Scenario: Rasters trace back to the source
-- **WHEN** the kit copy and icon generation commands run after the kit changes
+- **WHEN** the kit and icon generation commands run after the submodule is bumped
 - **THEN** every brand PNG and the ICO are rewritten with no manual editing step
 
 #### Scenario: Earlier logo gone
-- **WHEN** a client fetches `/brand/mark.svg` or `/brand/mark-mono.svg`
+- **WHEN** a client fetches `/brand/mark.svg`, `/brand/mark-mono.svg` or `/brand/icon.svg`
 - **THEN** the response status is 404
 
 ### Requirement: Small-size icon
@@ -29,7 +29,7 @@ Favicons, app icons, the event placeholder and any other place that shows the lo
 - **THEN** it is generated from `icon.svg` and the tower and the wave are distinguishable
 
 ### Requirement: Published brand kit
-The repository's `brand-kit/` folder SHALL hold copies of the kit's logos (seal, horizontal and icon, each in color, gray, black, white and blue, as SVG and PNG), profile pictures, post and slide templates, pictures and Clarity City fonts with their license, and a README listing the kit's six colors, typeface and logo rules.
+The repository's `brand-kit/` folder SHALL hold PNG versions of the logos (seal, horizontal and icon, each in color, gray, black, white and blue), a pointer to their SVG files in the style guide, and copies of the kit's profile pictures, post and slide templates, pictures and Clarity City fonts with their license, and a README listing the kit's six colors, typeface and logo rules.
 
 #### Scenario: Kit contents
 - **WHEN** a reviewer opens `brand-kit/`
@@ -40,11 +40,11 @@ The navbar and the footer SHALL show the horizontal logo at its original proport
 
 #### Scenario: Navbar shows the logo
 - **WHEN** any page loads
-- **THEN** the navbar's home link contains `/brand/horizontal.svg`
+- **THEN** the navbar's home link contains the horizontal logo
 
 #### Scenario: Footer shows the logo
 - **WHEN** any page is scrolled to the footer
-- **THEN** the footer's home link contains `/brand/horizontal.svg`
+- **THEN** the footer's home link contains the horizontal logo
 
 #### Scenario: Narrow viewport
 - **WHEN** the page is viewed at 360px wide

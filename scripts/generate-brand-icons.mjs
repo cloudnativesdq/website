@@ -1,8 +1,8 @@
-// Regenerates every raster brand asset from public/brand/icon.svg, the kit's logo for sizes under 60px:
+// Regenerates every raster brand asset from the style-guide submodule's icon.svg, the logo for sizes under 60px:
 // app icons, favicon and event placeholder. The apple icon is the kit's own full-bleed square icon.
-// Run with `pnpm brand:icons` after `pnpm brand:kit`, then commit the outputs.
+// Run with `pnpm brand:icons` after bumping the submodule or running `pnpm brand:kit`, then commit the outputs.
 import assert from 'node:assert/strict';
-import { copyFile, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -10,7 +10,7 @@ const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const BLACK = '#000000';
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 
-const ICON_SVG = path('public/brand/icon.svg');
+const ICON_SVG = path('_ds/style-guide/assets/logo/icon.svg');
 const SQUARE_ICON = path('brand-kit/social/foto-perfil.png');
 const PADDING = 0.08; // icon-192/512 and favicon: transparent, 8% padding per side
 const MASKABLE_SCALE = 0.78; // the icon is a disc; it must fit the 80% circle
@@ -59,13 +59,12 @@ const outputs = {
   'public/brand/icon-512.png': await transparent(512),
   'public/brand/icon-maskable-512.png': await icon(512, 512, MASKABLE_SCALE, BLACK),
   'public/brand/event-placeholder.png': await icon(1200, 800, PLACEHOLDER_SCALE, BLACK),
-  'src/app/apple-icon.png': await sharp(SQUARE_ICON).resize(180, 180).removeAlpha().png().toBuffer(),
+  'public/brand/apple-icon.png': await sharp(SQUARE_ICON).resize(180, 180).removeAlpha().png().toBuffer(),
   'src/app/favicon.ico': packIco(
     await Promise.all(icoSizes.map(async (size) => ({ size, data: await transparent(size) }))),
   ),
 };
 for (const [file, data] of Object.entries(outputs)) await writeFile(path(file), data);
-await copyFile(ICON_SVG, path('src/app/icon.svg'));
 
 // Self-checks: re-read the written files.
 
@@ -103,7 +102,7 @@ for (const edge of [256 - maskable.x0, maskable.x1 - 256, 256 - maskable.y0, mas
 }
 
 // Read the raw channels as written: an alpha channel, if present, must be fully opaque.
-const apple = await sharp(path('src/app/apple-icon.png')).raw().toBuffer({ resolveWithObject: true });
+const apple = await sharp(path('public/brand/apple-icon.png')).raw().toBuffer({ resolveWithObject: true });
 assert.deepEqual([apple.info.width, apple.info.height], [180, 180], 'apple-icon.png: size');
 if (apple.info.channels === 4) {
   for (let i = 3; i < apple.data.length; i += 4) assert.equal(apple.data[i], 255, 'apple-icon.png: transparent pixel');
@@ -123,6 +122,4 @@ for (const ratio of [0.5, 1, 16 / 9, 3, 3.5]) {
   );
 }
 
-assert.ok((await readFile(path('src/app/icon.svg'))).equals(await readFile(ICON_SVG)), 'src/app/icon.svg differs from public/brand/icon.svg');
-
-console.log(`brand icons written and checked: ${[...Object.keys(outputs), 'src/app/icon.svg'].join(', ')}`);
+console.log(`brand icons written and checked: ${Object.keys(outputs).join(', ')}`);

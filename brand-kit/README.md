@@ -3,13 +3,14 @@
 Logos, profile pictures, post templates and slide templates for Cloud Native Santo Domingo, in the CNCF colors
 and typeface. The logo is the round seal with the Torre del Homenaje, approved on 2026-12-25.
 
-These files are copies. The source is the `cloudnativesdq/brand-kit` repository (private), which also holds the full
+The logos come from the `_ds/style-guide` submodule. The rest are copies, and their source is the `cloudnativesdq/brand-kit` repository (private), which also holds the full
 design rules, print files and editable merch. Do not edit the copies: change the source, then run
 `pnpm brand:kit <path to its clone>` and `pnpm brand:icons`. This README is the only file written by hand.
 
 ## logo/
 
-Every logo comes as `.svg` and `.png`, with its text converted to outlines, so no font is needed.
+PNG versions. The vector files are in the design system, [`assets/logo/`](https://github.com/cloudnativesdq/style-guide/tree/main/assets/logo)
+(`_ds/style-guide/assets/logo/` in a clone of this repo). Use those when you can: their text is outlined, so no font is needed.
 
 | File | Use |
 |---|---|

@@ -10,6 +10,7 @@ import { ThemeProvider } from "next-themes";
 import { SITE_URL, sharedOpenGraph, sharedTwitter } from '@/lib/seo';
 import { LANGUAGE_COOKIE, resolveLanguage } from '@/lib/language';
 import { cookies, headers } from 'next/headers';
+import icon from '../../_ds/style-guide/assets/logo/icon.svg';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -20,6 +21,11 @@ export const metadata: Metadata = {
   twitter: { ...sharedTwitter, title: 'Cloud Native Santo Domingo | Comunidad Oficial CNCF en RD', description: 'Únete a la comunidad oficial de Cloud Native Computing Foundation (CNCF) en Santo Domingo. Eventos, charlas y networking sobre Kubernetes, Docker y el ecosistema Cloud Native en República Dominicana.' },
   alternates: {
     canonical: 'https://cloudnativesdq.org',
+  },
+  // favicon.ico comes from the file in this folder. Setting `icons` turns off the other icon files.
+  icons: {
+    icon: { url: icon.src, type: 'image/svg+xml', sizes: 'any' },
+    apple: { url: '/brand/apple-icon.png', type: 'image/png', sizes: '180x180' },
   },
   robots: {
     index: true,
@@ -34,8 +40,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Icons come from the file conventions in this folder (favicon.ico, icon.svg, apple-icon.png) and
-// manifest.ts. theme-color follows the OS color scheme, not the in-page theme toggle.
+// theme-color follows the OS color scheme, not the in-page theme toggle.
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: dark)', color: '#090d16' },

@@ -1,6 +1,6 @@
 # Proposal
 
-> Update 2026-12-25: the images now show the horizontal seal logo from `cloudnativesdq/brand-kit` instead of the mark and name, and the faint oversized mark on inner pages is gone, because the kit allows the logo once per piece and never faded. Text below that describes the mark is the earlier version. The mockups in `inputs/` show it too.
+> Update 2026-12-25: the images now show the horizontal seal logo from the `_ds/style-guide` submodule instead of the mark and name, and the faint oversized mark on inner pages is gone, because the kit allows the logo once per piece and never faded. Text below that describes the mark is the earlier version. The mockups in `inputs/` show it too.
 
 ## Why
 

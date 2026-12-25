@@ -14,7 +14,7 @@ const [spaceGroteskBold, interRegular, interSemiBold, logoSvg, photoSrc] = await
   readFile(join(process.cwd(), 'src/lib/og-fonts/SpaceGrotesk-Bold.ttf')),
   readFile(join(process.cwd(), 'src/lib/og-fonts/Inter-Regular.ttf')),
   readFile(join(process.cwd(), 'src/lib/og-fonts/Inter-SemiBold.ttf')),
-  readFile(join(process.cwd(), 'public/brand/horizontal.svg')),
+  readFile(join(process.cwd(), '_ds/style-guide/assets/logo/horizontal.svg')),
   readFile(join(process.cwd(), 'public/images/gallery/drive-153gkemtahu2.jpg')),
 ]);
 
