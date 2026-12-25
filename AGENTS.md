@@ -21,6 +21,7 @@ pnpm exec openspec validate --all --strict   # Validate specs and changes
 - Use `pnpm run worktree <branch>` for parallel work. If another tree is running, use `pnpm dev --port 3001` and `E2E_PORT=3101 pnpm test:e2e`.
 - Run the CI checks (lint, typecheck, build, e2e, openspec validate) before declaring work done.
 - Never commit `.env.local`. Document new variables in `.env.example`.
+- Links to files in this repo are relative to the file that contains them. Never commit `file://` links or paths from your computer (`/Users/...`, `/home/...`). Before you finish, check that each link you touched opens an existing file.
 - Edit `_ds/style-guide` in the submodule, commit and push it there first, then commit the bumped pointer here.
 
 ## Architecture
