@@ -1,63 +1,65 @@
 # Brand kit
 
-Logos, social media templates and slide templates for Cloud Native Santo Domingo.
-Every SVG has its text converted to outlines, so it looks the same without the fonts installed.
+Logos, profile pictures, post templates and slide templates for Cloud Native Santo Domingo, in the CNCF colors
+and typeface. The logo is the round seal with the Torre del Homenaje, approved on 2026-12-25.
 
-Regenerate everything with `pnpm brand:kit` (source: `scripts/generate-brand-kit.mjs`, mark: `public/brand/mark.svg`).
-Do not edit these files by hand; change the script and rerun it.
+The logos come from the `_ds/style-guide` submodule. The rest are copies, and their source is the `cloudnativesdq/brand-kit` repository (private), which also holds the full
+design rules, print files and editable merch. Do not edit the copies: change the source, then run
+`pnpm brand:kit <path to its clone>` and `pnpm brand:icons`. This README is the only file written by hand.
 
 ## logo/
 
+PNG versions. The vector files are in the design system, [`assets/logo/`](https://github.com/cloudnativesdq/style-guide/tree/main/assets/logo)
+(`_ds/style-guide/assets/logo/` in a clone of this repo). Use those when you can: their text is outlined, so no font is needed.
+
 | File | Use |
 |---|---|
-| `mark.svg/.png` | The tambora mark in full color. Works on dark and light backgrounds. |
-| `icon.svg/.png` | Simplified tambora for small sizes (favicons, app icons, avatars, 16-64 px). |
-| `mark-white`, `mark-black` | One-color mark for single-ink surfaces (stickers, print, embossing). |
-| `lockup-horizontal-dark` | Mark + name on one line, white text, for dark backgrounds. |
-| `lockup-horizontal-light` | Same, navy text, for light backgrounds. |
-| `lockup-stacked-dark` / `-light` | Mark above the name on two lines, for square spaces. |
-| `avatar` | 1080x1080 profile picture with the small-size icon, inside the circle crop. |
+| `seal` | Main logo. Works on white, black, blue and turquoise. |
+| `horizontal` | Wide spaces: website header, slides, sponsor walls. |
+| `icon` | Under 60 px, favicon, app icon, embroidery. Not on turquoise: use `icon-black` there. |
+| `-black`, `-white`, `-blue` | One-ink versions of the three. |
+| `-gray` | The three without color. |
 
 ## social/
 
-Empty templates with the brand row, a faint mark and the color strip. Add your text and photos in the middle
-(Canva, Figma, Keynote, etc.). Each comes in `-dark` and `-light`.
-
-| File | Size |
+| File | Use |
 |---|---|
-| `post-square` | 1080x1080 (Instagram, LinkedIn, Facebook) |
-| `post-portrait` | 1080x1350 (Instagram feed) |
-| `story` | 1080x1920 (Instagram/WhatsApp stories, Reels cover). Keep text out of the top and bottom 250px. |
-| `link-preview` | 1200x630 (shared links, event pages) |
-| `youtube-thumbnail` | 1280x720 |
-| `linkedin-banner` | 1584x396. The name sits on the right because the profile photo covers the bottom left. |
-| `x-header` | 1500x500 |
+| `perfil-linkedin.png`, `perfil-instagram.png` | Profile pictures, 1200x1200. White corners for LinkedIn, black for Instagram. |
+| `foto-perfil.png` | Square icon, 2160x2160. |
+| `linkedin-portada.png` | LinkedIn cover, 2256x382. |
+| `plantillas.html` | Editable post templates. Text in brackets is a placeholder. |
 
 ## slides/
 
-- `plantilla.pptx`: 16:9 template with editable layouts **Portada**, **Contenido**, **Dos columnas**, **Seccion** and **Cierre**,
-  and one sample slide each. Opens in PowerPoint, Keynote and Google Slides (File > Import slides).
-- `portada`, `seccion`, `contenido`, `cierre` (.svg/.png, 1920x1080): the same backgrounds, for tools that can't open .pptx.
+- `plantilla.pptx`: 16:9 template with eleven layouts. Opens in PowerPoint, Keynote and Google Slides. Duplicate a sample slide to add one.
+- `fondos/`: the slide backgrounds, 1920x1080.
+
+## pictures/
+
+How the kit looks on merch, roll-ups, signs, stickers and posts. `merch.jpg`, `gorra-taza-laptop.jpg` and
+`rollup-mesa.jpg` are digital mockups, not photos of finished products.
 
 ## fonts/
 
-Space Grotesk Bold (headings) and Inter (body), under the SIL Open Font License. Install them before editing the
-slide template, or PowerPoint will substitute another font.
-
-## Rules
-
-- Never use CNCF or Kubernetes marks, the Dominican flag's cross or quarters, the coat of arms, or the island outline.
-- Ultramarine (`#002d72`) and vermillion (`#ce1126`) never touch; keep navy between them, as the strip does.
-- Don't recolor, stretch, rotate or add effects to the mark.
+Clarity City, the CNCF typeface, under the SIL Open Font License: Bold for headings, Regular and SemiBold for body.
+Install it before editing the slide template, or PowerPoint will substitute another font.
 
 ## Colors
 
-| Name | Hex |
-|---|---|
-| Navy (background) | `#090d16` |
-| Cyan (primary) | `#0ea8e6` |
-| Light cyan | `#7ad8fa` |
-| Ultramarine | `#002d72` |
-| Vermillion | `#ce1126` |
-| Light background | `#f7f9fc` |
-| Accent on light | `#0369a1` |
+| Name | Hex | Use |
+|---|---|---|
+| Blue | `#0086ff` | Sea, backgrounds, large shapes |
+| Black | `#000000` | Text, tower, backgrounds, fabric |
+| White | `#ffffff` | Backgrounds, waves, text on black |
+| Turquoise | `#93eaff` | Sun, backgrounds, highlighted text on black |
+| Pink | `#d62293` | Small details only |
+| Stone | `#e5e5e5` | Quiet backgrounds, borders |
+
+The website keeps its own colors and fonts for now (`_ds/style-guide`).
+
+## Rules
+
+- Never redraw, recolor, stretch or rotate the logo.
+- Leave clear space around the seal equal to the width of its ring.
+- Text is black on white, turquoise and blue, and white or turquoise on black.
+- Never use CNCF, KCD or Kubernetes logos, the coat of arms or the island outline in our own pieces.

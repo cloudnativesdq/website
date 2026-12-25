@@ -27,6 +27,10 @@
 - [ ] 5.2 On a preview deploy, share `/`, `/events` and `/contact` in WhatsApp and check them in the LinkedIn Post Inspector and opengraph.xyz; verify each shows its own thumbnail
 - [ ] 5.3 As the last commit of this PR, run `pnpm exec openspec archive social-preview-images`; verify `openspec list --specs` shows `social-preview-images` and strict validation passes
 
+## 6. Seal logo
+
+- [x] 6.1 Replace the mark and name with the submodule's `horizontal.svg` and remove the faint mark; view the home image and an inner image, and the e2e size and weight checks pass
+
 ## Workflow follow-up
 
 - After production deploy, re-scrape `/` and `/events` in the Facebook Sharing Debugger and LinkedIn Post Inspector to clear cached previews.

@@ -241,13 +241,15 @@ test("head declares the brand icons, manifest and theme color", async ({ page, r
   }
 
   expect((await request.get("/favicon.ico")).status()).toBe(200);
-  for (const gone of ["/favicon.svg", "/images/logo.png"]) {
+  for (const gone of ["/favicon.svg", "/images/logo.png", "/brand/mark.svg", "/brand/mark-mono.svg", "/brand/icon.svg"]) {
     expect((await request.get(gone)).status(), gone).toBe(404);
   }
 });
 
-test("navbar and footer home links show the lockup", async ({ page }) => {
+test("navbar and footer home links show the logo", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator('nav img[src*="/horizontal."]')).toHaveCount(1);
+  await expect(page.locator('footer img[src*="/horizontal."]')).toHaveCount(1);
   await expect(page.locator("nav").first().getByRole("link", { name: "Cloud Native Santo Domingo", exact: true })).toBeVisible();
   await expect(page.locator("footer").last().getByRole("link", { name: "Cloud Native Santo Domingo", exact: true })).toBeVisible();
 });

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the icons, web app manifest and theme color that browsers, search engines and operating systems read from the site, so every tab, bookmark and home-screen shortcut shows the community mark.
+Defines the icons, web app manifest and theme color that browsers, search engines and operating systems read from the site, so every tab, bookmark and home-screen shortcut shows the community logo.
 
 ## ADDED Requirements
 
@@ -18,7 +18,7 @@ The site SHALL serve `/favicon.ico` containing the small-size icon at 16x16, 32x
 - **THEN** the head contains a `rel="icon"` link with `type="image/svg+xml"` that resolves to the small-size icon SVG with status 200
 
 ### Requirement: Apple touch icon
-The site SHALL serve a 180x180 PNG apple touch icon showing the small-size icon on a solid, fully opaque navy (`#090d16`) background, announced with `rel="apple-touch-icon"`.
+The site SHALL serve a 180x180 PNG apple touch icon made from the kit's full-bleed square icon (tower and wave on turquoise), fully opaque, announced with `rel="apple-touch-icon"`.
 
 #### Scenario: Opaque background
 - **WHEN** a client fetches the apple touch icon
@@ -32,11 +32,11 @@ The site SHALL serve a web app manifest linked from every page, with name "Cloud
 - **THEN** the JSON lists the 192 and 512 `any` icons and the 512 `maskable` icon, and every icon URL returns a PNG of the declared size
 
 ### Requirement: Maskable icon safe zone
-The maskable icon SHALL keep the entire mark inside the central circle whose diameter is 80% of the icon, on a fully opaque navy background.
+The maskable icon SHALL keep the entire icon disc inside the central circle whose diameter is 80% of the icon, on a fully opaque black background.
 
 #### Scenario: Circular mask
 - **WHEN** the maskable icon is cropped to a centered circle of 409.6px diameter
-- **THEN** no part of the mark is cut off
+- **THEN** no part of the icon is cut off
 
 ### Requirement: Theme color
 Every page SHALL declare `theme-color` meta tags: navy `#090d16` for the dark color scheme and `#f7f9fc` for the light color scheme.

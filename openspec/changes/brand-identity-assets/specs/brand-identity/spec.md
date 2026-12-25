@@ -2,56 +2,60 @@
 
 ## Purpose
 
-Defines the Cloud Native Santo Domingo mark, its approved variants and lockup, where the site shows them, and the color rules that keep the brand distinct from CNCF and Dominican national symbols.
+Defines the Cloud Native Santo Domingo logo, its approved variants, where the site shows them, and the color rules that keep the brand distinct from CNCF and Dominican national symbols.
 
 ## ADDED Requirements
 
-### Requirement: Mark vector source
-The repository SHALL contain the approved tambora mark (the merengue drum) as an SVG with a 64x64 viewBox, using cyan `#0ea8e6` for the barrel, light cyan `#7ad8fa` for the drum head, white `#ffffff` for the crossed lacing and its nodes, and vermillion `#ce1126` for one lacing node. Every raster brand asset SHALL be generated from this file or from the small-size icon.
+### Requirement: Logo source
+The site SHALL read its logo SVGs from the `_ds/style-guide` submodule (`assets/logo/`), pinned to a commit on that repository's `main`, and SHALL NOT keep SVG copies. The logo is the round seal with the Torre del Homenaje, its horizontal version and its icon, approved on 2026-12-25. No surface SHALL redraw, recolor, stretch or rotate it. Every raster logo SHALL be generated from those files or from the kit's square icon.
 
-#### Scenario: Source file present and unchanged in color
-- **WHEN** a reviewer opens the mark SVG
-- **THEN** its viewBox is `0 0 64 64` and its only fills and strokes are `#0ea8e6`, `#7ad8fa`, `#ffffff` and `#ce1126`
+#### Scenario: One source
+- **WHEN** a reviewer lists the SVG files tracked in this repository
+- **THEN** none is a community logo, and the navbar, footer, SVG favicon and Open Graph images load theirs from `_ds/style-guide/assets/logo/`
 
 #### Scenario: Rasters trace back to the source
-- **WHEN** the icon generation command runs after either SVG changes
-- **THEN** every brand PNG and the ICO are rewritten from the SVGs with no manual editing step
+- **WHEN** the kit and icon generation commands run after the submodule is bumped
+- **THEN** every brand PNG and the ICO are rewritten with no manual editing step
 
-### Requirement: Small-size icon source
-The repository SHALL contain a simplified icon of the same drum at `public/brand/icon.svg` (64x64 viewBox, same four colors, at most five lacing nodes plus the vermillion node) for favicons, app icons and avatars, where the full mark's lacing blurs.
+#### Scenario: Earlier logo gone
+- **WHEN** a client fetches `/brand/mark.svg`, `/brand/mark-mono.svg` or `/brand/icon.svg`
+- **THEN** the response status is 404
+
+### Requirement: Small-size icon
+Favicons, app icons, the event placeholder and any other place that shows the logo under 60px SHALL use the kit's icon, not the seal, whose lettering blurs at those sizes. The color icon SHALL NOT sit on turquoise, except in the kit's own full-bleed square icon.
 
 #### Scenario: Favicon reads at 16px
 - **WHEN** the favicon is rendered at 16x16
-- **THEN** it is generated from `icon.svg` and the lacing crossing and vermillion node are distinguishable
+- **THEN** it is generated from `icon.svg` and the tower and the wave are distinguishable
 
-### Requirement: One-color mark variant
-The repository SHALL contain a one-color variant of the mark that uses `currentColor` for every shape, so it takes the color of the surrounding text. The lacing is knocked out of the drum so it stays visible in one ink.
+### Requirement: Published brand kit
+The repository's `brand-kit/` folder SHALL hold PNG versions of the logos (seal, horizontal and icon, each in color, gray, black, white and blue), a pointer to their SVG files in the style guide, and copies of the kit's profile pictures, post and slide templates, pictures and Clarity City fonts with their license, and a README listing the kit's six colors, typeface and logo rules.
 
-#### Scenario: Variant follows text color
-- **WHEN** the one-color SVG is inlined inside an element with `color: #ffffff`
-- **THEN** every shape of the mark renders white
+#### Scenario: Kit contents
+- **WHEN** a reviewer opens `brand-kit/`
+- **THEN** it holds the fifteen logo variants, the README names Clarity City and the colors `#0086ff`, `#000000`, `#ffffff`, `#93eaff`, `#d62293` and `#e5e5e5`, and no file shows an earlier logo
 
-### Requirement: Lockup in navbar and footer
-The navbar and the footer SHALL show the lockup: the mark followed by "Cloud Native Santo Domingo" set in Space Grotesk weight 700. The lockup SHALL link to `/` and expose the accessible name "Cloud Native Santo Domingo".
+### Requirement: Logo in navbar and footer
+The navbar and the footer SHALL show the horizontal logo at its original proportions. It SHALL link to `/` and expose the accessible name "Cloud Native Santo Domingo".
 
-#### Scenario: Navbar shows the lockup
+#### Scenario: Navbar shows the logo
 - **WHEN** any page loads
-- **THEN** the navbar's home link contains the mark and the text "Cloud Native Santo Domingo", and the old "Cloud Native SDQ" wordmark is gone
+- **THEN** the navbar's home link contains the horizontal logo
 
-#### Scenario: Footer shows the lockup
+#### Scenario: Footer shows the logo
 - **WHEN** any page is scrolled to the footer
-- **THEN** the footer's home link contains the mark and the text "Cloud Native Santo Domingo"
+- **THEN** the footer's home link contains the horizontal logo
 
 #### Scenario: Narrow viewport
 - **WHEN** the page is viewed at 360px wide
-- **THEN** the navbar lockup causes no horizontal page scroll
+- **THEN** the navbar logo causes no horizontal page scroll
 
-#### Scenario: Mark is decorative inside the link
+#### Scenario: Screen reader
 - **WHEN** a screen reader reads the navbar home link
-- **THEN** it announces "Cloud Native Santo Domingo" once, not the mark as a separate image
+- **THEN** it announces "Cloud Native Santo Domingo" once
 
 ### Requirement: Community name usage
-Every visible surface (lockup, footer copyright, email sender name, page titles) SHALL use the name "Cloud Native Santo Domingo". The short form "Cloud Native SDQ" (or "CN SDQ" where at most 12 characters fit) SHALL appear only where a short name is required, such as the manifest `short_name` or a schema.org `alternateName`. No variant such as "CNCD SDQ" SHALL appear.
+Every visible surface (logo, footer copyright, email sender name, page titles) SHALL use the name "Cloud Native Santo Domingo". The short form "Cloud Native SDQ" (or "CN SDQ" where at most 12 characters fit) SHALL appear only where a short name is required, such as the manifest `short_name` or a schema.org `alternateName`. No variant such as "CNCD SDQ" SHALL appear.
 
 #### Scenario: Footer copyright
 - **WHEN** any page's footer renders
@@ -66,11 +70,11 @@ Every visible surface (lockup, footer copyright, email sender name, page titles)
 - **THEN** there are no matches
 
 ### Requirement: Event image placeholder
-When an event has no image or its image fails to load, the event card SHALL show a placeholder of the mark centered on navy that is not cropped at any card size. Organizer avatars without a photo SHALL show the mark icon.
+When an event has no image or its image fails to load, the event card SHALL show a placeholder of the logo icon centered on black that is not cropped at any card size. Organizer avatars without a photo SHALL show the logo icon.
 
 #### Scenario: Wide mobile card
 - **WHEN** an event card without an image renders full width on a 412px-wide viewport
-- **THEN** the whole mark is visible, centered on navy, with no part cut off
+- **THEN** the whole icon is visible, centered on black, with no part cut off
 
 #### Scenario: Broken image URL
 - **WHEN** an event image URL returns 404
@@ -81,7 +85,7 @@ The not-found page and the route error page SHALL render inside the same navbar 
 
 #### Scenario: Unknown URL
 - **WHEN** a visitor opens `/no-existe`
-- **THEN** the response is 404, the page shows the navbar lockup, a Spanish "page not found" message and a link to `/`, and the browser console has no error from the site
+- **THEN** the response is 404, the page shows the navbar logo, a Spanish "page not found" message and a link to `/`, and the browser console has no error from the site
 
 #### Scenario: Render error
 - **WHEN** a page throws during rendering
@@ -98,15 +102,8 @@ Every page SHALL start with a keyboard-focusable "Saltar al contenido" link that
 No brand asset SHALL contain CNCF or Kubernetes marks, the Dominican flag's cross or quarters, the coat of arms, or the island outline.
 
 #### Scenario: Asset review
-- **WHEN** a reviewer inspects the mark, its variant, the lockup and every generated icon
+- **WHEN** a reviewer inspects the logo files, `brand-kit/` and every generated icon
 - **THEN** none of them contains any of the listed symbols
-
-### Requirement: Ultramarine and vermillion never touch
-Brand assets SHALL NOT place heritage ultramarine `#002d72` directly adjacent to heritage vermillion `#ce1126`; another color or empty space SHALL separate them.
-
-#### Scenario: Icon on navy background
-- **WHEN** a generated icon places the mark on a navy background
-- **THEN** the vermillion node touches only the mark's own cyan or white, or navy, never ultramarine
 
 ### Requirement: Accent tokens meet contrast floor
 Text on the accent color SHALL have a contrast ratio of at least 4.5:1 in both themes. The dark theme `--text-on-accent` SHALL be `#04202f` on accent `#0ea8e6`. The light theme `--accent` SHALL be `#0369a1` with white text, and the light `--accent-hover` SHALL differ from `--accent`. The site stylesheet and the design-system tokens SHALL hold the same values.

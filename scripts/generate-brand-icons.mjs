@@ -1,33 +1,31 @@
-// Regenerates every raster brand asset: square app icons and the favicon from public/brand/icon.svg
-// (the simplified tambora that reads at 16px), the event placeholder from public/brand/mark.svg.
-// Run with `pnpm brand:icons` after changing either SVG, then commit the outputs.
+// Regenerates every raster brand asset from the style-guide submodule's icon.svg, the logo for sizes under 60px:
+// app icons, favicon and event placeholder. The apple icon is the kit's own full-bleed square icon.
+// Run with `pnpm brand:icons` after bumping the submodule or running `pnpm brand:kit`, then commit the outputs.
 import assert from 'node:assert/strict';
-import { copyFile, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
-const NAVY = '#090d16';
-const NAVY_RGB = [0x09, 0x0d, 0x16];
+const BLACK = '#000000';
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 
-const MARK_SVG = path('public/brand/mark.svg');
-const ICON_SVG = path('public/brand/icon.svg');
+const ICON_SVG = path('_ds/style-guide/assets/logo/icon.svg');
+const SQUARE_ICON = path('brand-kit/social/foto-perfil.png');
 const PADDING = 0.08; // icon-192/512 and favicon: transparent, 8% padding per side
-const MASKABLE_SCALE = 0.56; // mark box as a share of the icon; must fit the 80% circle
-const APPLE_SCALE = 0.7;
+const MASKABLE_SCALE = 0.78; // the icon is a disc; it must fit the 80% circle
 const PLACEHOLDER_SCALE = 0.22;
 
 // Render the SVG large and trim it, so sizing works on the visible mark, not the viewBox margins.
-const trimmed = async (file) => sharp(await readFile(file), { density: 72 * 32 }).trim().png().toBuffer();
-const [mark, square] = await Promise.all([trimmed(MARK_SVG), trimmed(ICON_SVG)]);
+const trimmed = async (file) => sharp(await readFile(file), { density: 72 * 4 }).trim().png().toBuffer();
+const disc = await trimmed(ICON_SVG);
 
-const fit = (src, box) =>
-  sharp(src).resize(Math.round(box), Math.round(box), { fit: 'contain', background: CLEAR }).toBuffer();
+const fit = (box) =>
+  sharp(disc).resize(Math.round(box), Math.round(box), { fit: 'contain', background: CLEAR }).toBuffer();
 
-async function icon(width, height, scale, background, src = square) {
+async function icon(width, height, scale, background) {
   const png = await sharp({ create: { width, height, channels: 4, background: background ?? CLEAR } })
-    .composite([{ input: await fit(src, width * scale), gravity: 'center' }])
+    .composite([{ input: await fit(width * scale), gravity: 'center' }])
     .png()
     .toBuffer();
   // Opaque icons drop the alpha channel entirely (iOS paints transparency black).
@@ -59,26 +57,25 @@ const icoSizes = [16, 32, 48];
 const outputs = {
   'public/brand/icon-192.png': await transparent(192),
   'public/brand/icon-512.png': await transparent(512),
-  'public/brand/icon-maskable-512.png': await icon(512, 512, MASKABLE_SCALE, NAVY),
-  'public/brand/event-placeholder.png': await icon(1200, 800, PLACEHOLDER_SCALE, NAVY, mark),
-  'src/app/apple-icon.png': await icon(180, 180, APPLE_SCALE, NAVY),
+  'public/brand/icon-maskable-512.png': await icon(512, 512, MASKABLE_SCALE, BLACK),
+  'public/brand/event-placeholder.png': await icon(1200, 800, PLACEHOLDER_SCALE, BLACK),
+  'public/brand/apple-icon.png': await sharp(SQUARE_ICON).resize(180, 180).removeAlpha().png().toBuffer(),
   'src/app/favicon.ico': packIco(
     await Promise.all(icoSizes.map(async (size) => ({ size, data: await transparent(size) }))),
   ),
 };
 for (const [file, data] of Object.entries(outputs)) await writeFile(path(file), data);
-await copyFile(ICON_SVG, path('src/app/icon.svg'));
 
 // Self-checks: re-read the written files.
 
-// Bounding box of every pixel that differs from the navy background.
+// Bounding box of every pixel that differs from the black background.
 async function markBox(file) {
   const { data, info } = await sharp(path(file)).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   let [x0, y0, x1, y1] = [Infinity, Infinity, -1, -1];
   for (let y = 0; y < info.height; y++) {
     for (let x = 0; x < info.width; x++) {
       const i = (y * info.width + x) * info.channels;
-      if (NAVY_RGB.some((c, k) => Math.abs(data[i + k] - c) > 8)) {
+      if ([0, 1, 2].some((k) => data[i + k] > 8)) {
         [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x + 1), Math.max(y1, y + 1)];
       }
     }
@@ -99,13 +96,13 @@ for (const [i, size] of icoSizes.entries()) {
 }
 
 const maskable = await markBox('public/brand/icon-maskable-512.png');
-for (const [x, y] of [[maskable.x0, maskable.y0], [maskable.x1, maskable.y0], [maskable.x0, maskable.y1], [maskable.x1, maskable.y1]]) {
-  const distance = Math.hypot(x - 256, y - 256);
-  assert.ok(distance <= 0.4 * 512, `icon-maskable-512.png: corner (${x},${y}) is ${distance.toFixed(1)}px from center, outside the 80% circle`);
+// The disc's box is centered, so its half-width is its radius.
+for (const edge of [256 - maskable.x0, maskable.x1 - 256, 256 - maskable.y0, maskable.y1 - 256]) {
+  assert.ok(edge <= 0.4 * 512, `icon-maskable-512.png: disc reaches ${edge}px from center, outside the 80% circle`);
 }
 
 // Read the raw channels as written: an alpha channel, if present, must be fully opaque.
-const apple = await sharp(path('src/app/apple-icon.png')).raw().toBuffer({ resolveWithObject: true });
+const apple = await sharp(path('public/brand/apple-icon.png')).raw().toBuffer({ resolveWithObject: true });
 assert.deepEqual([apple.info.width, apple.info.height], [180, 180], 'apple-icon.png: size');
 if (apple.info.channels === 4) {
   for (let i = 3; i < apple.data.length; i += 4) assert.equal(apple.data[i], 255, 'apple-icon.png: transparent pixel');
@@ -125,6 +122,4 @@ for (const ratio of [0.5, 1, 16 / 9, 3, 3.5]) {
   );
 }
 
-assert.ok((await readFile(path('src/app/icon.svg'))).equals(await readFile(ICON_SVG)), 'src/app/icon.svg differs from public/brand/icon.svg');
-
-console.log(`brand icons written and checked: ${[...Object.keys(outputs), 'src/app/icon.svg'].join(', ')}`);
+console.log(`brand icons written and checked: ${Object.keys(outputs).join(', ')}`);
