@@ -25,11 +25,11 @@ Every preview image SHALL be a PNG of exactly 1200x630 pixels and SHALL be small
 - **THEN** the body is a 1200x630 PNG of fewer than 307200 bytes
 
 ### Requirement: Home preview content
-The home image SHALL show, on a navy left panel, the mark, the name "Cloud Native Santo Domingo", the headline "La comunidad Cloud Native de RD" with "Cloud Native" in the accent cyan, and a one-line description; the right side SHALL show the consented community photo. Its alt text SHALL describe the community in Spanish.
+The home image SHALL show, on a navy left panel, the horizontal logo, the headline "La comunidad Cloud Native de RD" with "Cloud Native" in the accent cyan, and a one-line description; the right side SHALL show the consented community photo. Its alt text SHALL describe the community in Spanish.
 
 #### Scenario: Home layout
 - **WHEN** a reviewer opens the home preview image
-- **THEN** the mark, name, headline and description are on the left over navy, and the community photo fills the right side
+- **THEN** the logo, headline and description are on the left over navy, and the community photo fills the right side
 
 ### Requirement: Home headline has no orphan word
 No line of the rendered home headline SHALL contain only one word.
@@ -39,7 +39,7 @@ No line of the rendered home headline SHALL contain only one word.
 - **THEN** "RD" shares its line with at least one other word
 
 ### Requirement: Inner page preview content
-Each inner route image SHALL show the mark and name, an uppercase eyebrow naming the section, the page title in Spanish, the page URL without protocol (for example `cloudnativesdq.org/events`), and a large low-opacity mark at the bottom right, on navy.
+Each inner route image SHALL show the horizontal logo once, an uppercase eyebrow naming the section, the page title in Spanish, the page URL without protocol (for example `cloudnativesdq.org/events`), on navy.
 
 #### Scenario: Events image
 - **WHEN** a reviewer opens the `/events` preview image

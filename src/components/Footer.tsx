@@ -50,7 +50,7 @@ export default function Footer() {
       <div className="container px-6 py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
           <div>
-            <Link href="/" className="inline-flex text-xl">
+            <Link href="/" className="inline-flex">
               <BrandLockup />
             </Link>
             <p className="mt-3 text-sm text-muted-foreground max-w-xs">{t.heroSubtitle}</p>

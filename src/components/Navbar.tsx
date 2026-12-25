@@ -142,7 +142,7 @@ const Navbar = () => {
         {t.nav.skipToContent}
       </a>
       <div className="container px-0 sm:px-4 flex items-center justify-between gap-4">
-        <Link href="/" onClick={close} className="text-base md:text-xl group">
+        <Link href="/" onClick={close} className="shrink-0">
           <BrandLockup />
         </Link>
 

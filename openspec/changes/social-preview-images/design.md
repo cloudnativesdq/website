@@ -1,5 +1,7 @@
 # Design
 
+> Update 2026-12-25: the images now show the horizontal seal logo from `cloudnativesdq/brand-kit` instead of the mark and name, and the faint oversized mark on inner pages is gone, because the kit allows the logo once per piece and never faded. Text below that describes the mark is the earlier version. The mockups in `inputs/` show it too.
+
 ## Context
 
 - Next 16.4.1 docs (`01-metadata/opengraph-image.md`, `04-functions/image-response.md`): `opengraph-image.tsx` default-exports a function returning a `Response`. It may export `alt`, `size` and `contentType`, and Next emits `og:image`, `og:image:alt`, `og:image:type`, `og:image:width` and `og:image:height`. With no request-time APIs it is prerendered at build. File-based metadata overrides `openGraph.images` from the `metadata` object. A segment's image also applies to child routes that lack their own.

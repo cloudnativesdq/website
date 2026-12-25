@@ -1,5 +1,15 @@
 # Design
 
+## Update 2026-12-25: seal logo
+
+The approved logo is now the round seal with the Torre del Homenaje, kept in `cloudnativesdq/brand-kit`. It replaces the tambora, and the specs in this change describe it. Where the text below mentions the mark, the tambora or the text lockup, this section and `tasks.md` section 10 win. The tambora sources that were in `inputs/` and `brand-kit/concepts/` are in the git history.
+
+- **Files.** The kit is private, so its files are copied, not fetched: `pnpm brand:kit <clone>` fills `brand-kit/` and `public/brand/`, then `pnpm brand:icons` writes the rasters. The old generator drew its own templates and is gone, with its `satori` dependency. `pptxgenjs` stays because the kit's slide script loads it from this repo.
+- **Navbar and footer.** `BrandLockup` places `horizontal.svg` as an image, 48px high. The name is inside the logo, so there is no text next to it and the `alt` names the link.
+- **Icons.** Favicon, 192/512, maskable and event placeholder use `icon.svg`, on black where they must be opaque. The apple icon is the kit's square icon. The placeholder shows the icon and not the seal because event cards scale it below 60px.
+- **Site colors and fonts stay.** The page palette, Space Grotesk and Inter, `theme-color` and the manifest colors do not change here.
+- **Style guide.** `_ds/style-guide` still documents the tambora. It is another repository and needs its own change.
+
 ## Context
 
 - The App Router lives in `src/app/`, so Next.js metadata file conventions go there (`src/app/icon.svg`, `src/app/favicon.ico`, `src/app/apple-icon.png`, `src/app/manifest.ts`). The installed version is Next 16.4.1. Its docs (`node_modules/next/dist/docs/.../01-metadata/app-icons.md`, `manifest.md`) confirm: `favicon` is `.ico` only and only in the root segment, `icon` accepts `.svg`, `apple-icon` accepts `.png`, and the head tags are generated from the files. A static file gets `sizes="any"` when it is SVG.

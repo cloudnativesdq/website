@@ -1,5 +1,9 @@
 # Proposal
 
+## Update 2026-12-25: seal logo
+
+The approved logo is now the round seal with the Torre del Homenaje, kept in `cloudnativesdq/brand-kit`. It replaces the tambora, and the specs in this change describe it. Where the text below mentions the mark, the tambora or the text lockup, this section and `tasks.md` section 10 win. The tambora sources that were in `inputs/` and `brand-kit/concepts/` are in the git history.
+
 ## Why
 
 The site has no logo of its own. The navbar and footer render a text wordmark, the favicon (`public/favicon.svg`) is a placeholder of Azure-blue squares unrelated to the community, and `public/images/logo.png` is the generic CNCF community-group template. An approved mark now exists, so every icon surface can carry one consistent identity. Two color tokens also fail WCAG AA contrast and are fixed in the same pass because the lockup and icons sit on them.

@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="6" y="12" width="52" height="40" rx="12" fill="#0ea8e6"/>
-  <rect x="6" y="12" width="10" height="40" rx="5" fill="#7ad8fa"/>
-  <path d="M23 20L36 44L49 20M23 44L36 20L49 44" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <g fill="#ffffff">
-    <circle cx="23" cy="20" r="3.4"/><circle cx="36" cy="20" r="3.4"/><circle cx="23" cy="44" r="3.4"/><circle cx="36" cy="44" r="3.4"/><circle cx="49" cy="44" r="3.4"/>
-  </g>
-  <circle cx="49" cy="20" r="4.2" fill="#ce1126"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-labelledby="sdq6-title"><title id="sdq6-title">Cloud Native Santo Domingo</title><circle cx="250" cy="250" r="240" fill="#93EAFF" /><defs><clipPath id="sdq6-disc"><circle cx="250" cy="250" r="241"/></clipPath></defs><g clip-path="url(#sdq6-disc)"><path d="M157 332V68H197V98H207V68H247V98H257V68H297V164H314V184H326V164H343V332Z" fill="#000000"/><path d="M0 388q50 -44 100 0t100 0t100 0t100 0t100 0" fill="none" stroke="#000000" stroke-width="38"/></g></svg>

@@ -1,5 +1,7 @@
 # Proposal
 
+> Update 2026-12-25: the images now show the horizontal seal logo from `cloudnativesdq/brand-kit` instead of the mark and name, and the faint oversized mark on inner pages is gone, because the kit allows the logo once per piece and never faded. Text below that describes the mark is the earlier version. The mockups in `inputs/` show it too.
+
 ## Why
 
 Every shared link shows the same stock image (`public/og-image.jpg`, glowing hexagons with no name or logo), and gallery and team show none at all. A branded thumbnail per page tells people in WhatsApp, LinkedIn and X which community and which page the link opens before they tap.

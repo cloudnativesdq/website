@@ -10,11 +10,11 @@ export const contentType = 'image/png';
 const NAVY = '#090d16';
 const CYAN = '#0ea8e6';
 // Static instances: Satori's font parser throws on the variable files in _ds/style-guide.
-const [spaceGroteskBold, interRegular, interSemiBold, markSvg, photoSrc] = await Promise.all([
+const [spaceGroteskBold, interRegular, interSemiBold, logoSvg, photoSrc] = await Promise.all([
   readFile(join(process.cwd(), 'src/lib/og-fonts/SpaceGrotesk-Bold.ttf')),
   readFile(join(process.cwd(), 'src/lib/og-fonts/Inter-Regular.ttf')),
   readFile(join(process.cwd(), 'src/lib/og-fonts/Inter-SemiBold.ttf')),
-  readFile(join(process.cwd(), 'public/brand/mark.svg')),
+  readFile(join(process.cwd(), 'public/brand/horizontal.svg')),
   readFile(join(process.cwd(), 'public/images/gallery/drive-153gkemtahu2.jpg')),
 ]);
 
@@ -24,7 +24,7 @@ const fonts = [
   { name: 'Inter', data: interSemiBold, weight: 600 as const, style: 'normal' as const },
 ];
 
-const mark = `data:image/svg+xml;base64,${markSvg.toString('base64')}`;
+const logo = `data:image/svg+xml;base64,${logoSvg.toString('base64')}`;
 
 // Crop the photo to the right panel (600x630), focused near 72% 30% like the mockup's background-position.
 const PHOTO = { width: 600, height: 630 };
@@ -45,14 +45,8 @@ const photo = await (async () => {
   return `data:image/jpeg;base64,${jpeg.toString('base64')}`;
 })();
 
-const brand = (
-  <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-    <img src={mark} width={64} height={64} alt="" />
-    <div style={{ fontFamily: 'Space Grotesk', fontWeight: 700, fontSize: 28, letterSpacing: -0.56, color: '#fff' }}>
-      Cloud Native Santo Domingo
-    </div>
-  </div>
-);
+// The logo already carries the community name. Its viewBox is 940x300.
+const brand = <img src={logo} width={282} height={90} alt="" />;
 
 // Cyan, ultramarine and vermillion with navy gaps so ultramarine and vermillion never touch.
 const strip = (
@@ -107,8 +101,8 @@ async function render(body: ReactElement): Promise<Response> {
     { ...size, fonts },
   );
   const png = await sharp(Buffer.from(await raw.arrayBuffer()))
-    // quality 100, not 80: at 80 the flat inner images drop to so few colours that the mark's light
-    // cyan turns grey and ultramarine drifts. Home already uses the full 256 and is unchanged (~237KB).
+    // quality 100, not 80: at 80 the flat inner images drop to so few colours that the logo's
+    // turquoise turns grey and ultramarine drifts. Home already uses the full 256 and is unchanged (~237KB).
     .png({ palette: true, quality: 100, effort: 10 })
     .toBuffer();
   return new Response(new Uint8Array(png), { headers: { 'content-type': contentType } });
@@ -156,14 +150,6 @@ export function renderPageImage({ eyebrow, title, path }: { eyebrow: string; tit
           height: 400,
           backgroundImage: 'radial-gradient(ellipse at 0 0, rgba(14,168,230,.18) 0%, rgba(14,168,230,0) 70.7%)',
         }}
-      />
-      <img
-        src={mark}
-        width={520}
-        height={520}
-        alt=""
-        // right -90, bottom -110 restated as left/top: Satori misplaces an <img> anchored by right/bottom.
-        style={{ position: 'absolute', left: 1200 + 90 - 520, top: 630 + 110 - 520, opacity: 0.12 }}
       />
       {column(1000, [
         <div key="b" style={{ display: 'flex' }}>{brand}</div>,
