@@ -43,8 +43,8 @@ export const metadata: Metadata = {
 // theme-color follows the OS color scheme, not the in-page theme toggle.
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#090d16' },
-    { media: '(prefers-color-scheme: light)', color: '#f7f9fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
   ],
 };
 

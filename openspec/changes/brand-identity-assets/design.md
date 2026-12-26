@@ -8,7 +8,7 @@ The approved logo is now the round seal with the Torre del Homenaje, designed in
 - **SVG favicon.** It is declared in `metadata.icons` from the import, because the `app/icon.svg` convention needs a copy. Setting `icons` turns off the `apple-icon` convention, so that PNG is in `public/brand/` and declared there too. The old generator drew its own templates and is gone, with its `satori` dependency. `pptxgenjs` stays because the kit's slide script loads it from this repo.
 - **Navbar and footer.** `BrandLockup` places the submodule's `horizontal.svg` as an image, 48px high. The name is inside the logo, so there is no text next to it and the `alt` names the link.
 - **Icons.** Favicon, 192/512, maskable and event placeholder use `icon.svg`, on black where they must be opaque. The apple icon is the kit's square icon. The placeholder shows the icon and not the seal because event cards scale it below 60px.
-- **Site colors and fonts stay.** The page palette, Space Grotesk and Inter, `theme-color` and the manifest colors do not change here.
+- **Site colors and fonts stay.** The page palette, Space Grotesk and Inter, `theme-color` and the manifest colors do not change here. (Update 2026-12-26: `theme-color` and the manifest now use the kit's black and white; the page palette and fonts still stay.)
 
 ## Context
 

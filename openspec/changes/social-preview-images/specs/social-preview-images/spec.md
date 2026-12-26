@@ -25,11 +25,11 @@ Every preview image SHALL be a PNG of exactly 1200x630 pixels and SHALL be small
 - **THEN** the body is a 1200x630 PNG of fewer than 307200 bytes
 
 ### Requirement: Home preview content
-The home image SHALL show, on a navy left panel, the horizontal logo, the headline "La comunidad Cloud Native de RD" with "Cloud Native" in the accent cyan, and a one-line description; the right side SHALL show the consented community photo. Its alt text SHALL describe the community in Spanish.
+The home image SHALL show, on a white background, the horizontal logo, the headline "La comunidad Cloud Native de RD" with "Cloud Native" in blue `#0086ff`, a short description and `cloudnativesdq.org`; the right side SHALL show the consented community photo inside a black-edged arch. Its alt text SHALL describe the community in Spanish.
 
 #### Scenario: Home layout
 - **WHEN** a reviewer opens the home preview image
-- **THEN** the logo, headline and description are on the left over navy, and the community photo fills the right side
+- **THEN** the logo, headline and description are on the left over white, and the community photo is in the arch on the right
 
 ### Requirement: Home headline has no orphan word
 No line of the rendered home headline SHALL contain only one word.
@@ -39,18 +39,25 @@ No line of the rendered home headline SHALL contain only one word.
 - **THEN** "RD" shares its line with at least one other word
 
 ### Requirement: Inner page preview content
-Each inner route image SHALL show the horizontal logo once, an uppercase eyebrow naming the section, the page title in Spanish, the page URL without protocol (for example `cloudnativesdq.org/events`), on navy.
+Each inner route image SHALL show the horizontal logo once, an uppercase eyebrow on turquoise naming the section, the page title in Spanish and the page URL without protocol (for example `cloudnativesdq.org/events`), on a white background, with the kit's tower and palm in front of a turquoise sun on the right. The title SHALL NOT touch the artwork.
 
 #### Scenario: Events image
 - **WHEN** a reviewer opens the `/events` preview image
 - **THEN** it shows the eyebrow "EVENTOS", the title "Próximos meetups y charlas" and `cloudnativesdq.org/events`
 
-### Requirement: Brand strip
-Every preview image SHALL end with a thin bottom strip of cyan, ultramarine and vermillion in that order, with a navy gap between cyan and ultramarine and between ultramarine and vermillion, so ultramarine and vermillion never touch.
+### Requirement: Kit colors and typeface
+Every preview image SHALL use only the kit's colors (`#0086ff`, `#000000`, `#ffffff`, `#93eaff`, `#d62293`, `#e5e5e5`) outside the photo, without gradients, and SHALL set its text in Clarity City, read from `brand-kit/fonts/`. The lettering inside the logo is part of the logo file and is exempt.
 
-#### Scenario: Strip colors
-- **WHEN** a reviewer samples the bottom row of any preview image from left to right
-- **THEN** it reads cyan, navy, ultramarine, navy, vermillion
+#### Scenario: Colors
+- **WHEN** a reviewer samples the flat areas of any preview image
+- **THEN** each one is a kit color, and none is the site's navy or cyan
+
+### Requirement: Wave band
+Every preview image SHALL end with a blue wave over a black wave across its full width, with the page URL in white on the black.
+
+#### Scenario: Bottom band
+- **WHEN** a reviewer opens any preview image
+- **THEN** the blue and black waves cross the bottom edge to edge, and the URL is readable on the black
 
 ### Requirement: Brand constraints
 Preview images SHALL NOT contain CNCF or Kubernetes marks, the Dominican flag's cross or quarters, the coat of arms or the island outline.

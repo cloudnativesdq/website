@@ -1,5 +1,7 @@
 # Proposal
 
+> Update 2026-12-26: the images use the brand kit's colors and typeface on white, with the kit's sun, tower, palm and waves. The navy background, the cyan glow, the photo gradient, the three-color strip, Space Grotesk and Inter are gone. Text below that describes them is the earlier version.
+
 > Update 2026-12-25: the images now show the horizontal seal logo from the `_ds/style-guide` submodule instead of the mark and name, and the faint oversized mark on inner pages is gone, because the kit allows the logo once per piece and never faded. Text below that describes the mark is the earlier version. The mockups in `inputs/` show it too.
 
 ## Why

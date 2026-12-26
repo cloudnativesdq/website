@@ -25,7 +25,7 @@ The site SHALL serve a 180x180 PNG apple touch icon made from the kit's full-ble
 - **THEN** it is a 180x180 PNG whose every pixel has full alpha
 
 ### Requirement: Web app manifest
-The site SHALL serve a web app manifest linked from every page, with name "Cloud Native Santo Domingo", short name "CN SDQ" (at most 12 characters, so launchers do not truncate it), `start_url` `/`, a navy background color, and icons at 192x192 and 512x512 with purpose `any` plus one 512x512 icon with purpose `maskable`.
+The site SHALL serve a web app manifest linked from every page, with name "Cloud Native Santo Domingo", short name "CN SDQ" (at most 12 characters, so launchers do not truncate it), `start_url` `/`, a black background and theme color, and icons at 192x192 and 512x512 with purpose `any` plus one 512x512 icon with purpose `maskable`.
 
 #### Scenario: Manifest content
 - **WHEN** a client fetches the manifest URL from the page's `rel="manifest"` link
@@ -39,11 +39,11 @@ The maskable icon SHALL keep the entire icon disc inside the central circle whos
 - **THEN** no part of the icon is cut off
 
 ### Requirement: Theme color
-Every page SHALL declare `theme-color` meta tags: navy `#090d16` for the dark color scheme and `#f7f9fc` for the light color scheme.
+Every page SHALL declare `theme-color` meta tags: the kit's black `#000000` for the dark color scheme and white `#ffffff` for the light color scheme.
 
 #### Scenario: Meta tags present
 - **WHEN** any page's HTML is fetched
-- **THEN** the head contains `<meta name="theme-color">` tags with `media="(prefers-color-scheme: dark)"` set to `#090d16` and `media="(prefers-color-scheme: light)"` set to `#f7f9fc`
+- **THEN** the head contains `<meta name="theme-color">` tags with `media="(prefers-color-scheme: dark)"` set to `#000000` and `media="(prefers-color-scheme: light)"` set to `#ffffff`
 
 ### Requirement: Placeholder assets removed
 The site SHALL NOT serve the placeholder favicon or the generic community-group logo, and SHALL NOT declare icons other than those in this spec.

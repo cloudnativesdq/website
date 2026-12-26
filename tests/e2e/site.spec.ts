@@ -225,8 +225,8 @@ test("head declares the brand icons, manifest and theme color", async ({ page, r
     expect(url, "icon link").toBeTruthy();
     expect((await request.get(url!)).status(), url!).toBe(200);
   }
-  await expect(head.locator('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]')).toHaveAttribute("content", "#090d16");
-  await expect(head.locator('meta[name="theme-color"][media="(prefers-color-scheme: light)"]')).toHaveAttribute("content", "#f7f9fc");
+  await expect(head.locator('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]')).toHaveAttribute("content", "#000000");
+  await expect(head.locator('meta[name="theme-color"][media="(prefers-color-scheme: light)"]')).toHaveAttribute("content", "#ffffff");
 
   const manifestUrl = await href('link[rel="manifest"]');
   expect(manifestUrl, "manifest link").toBeTruthy();
