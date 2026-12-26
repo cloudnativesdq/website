@@ -64,6 +64,12 @@
 - [x] 10.4 Extend the e2e tests: the navbar and footer show the new file and the old mark URLs return 404; view the home page at 1280px and 390px and the favicon at 16px and 32px
 - [x] 10.5 Read every logo SVG from the `_ds/style-guide` submodule instead of local copies, bumped to the `main` commit that holds `assets/logo/`; no code reads the old `mark.svg`, `mark-mono.svg` or `icon.svg`
 
+## 11. Palms on the seal
+
+- [x] 11.1 Bump `_ds/style-guide` to the `main` commit whose seal and horizontal logos have a palm on each side of the tower
+- [x] 11.2 Run `pnpm brand:kit` and `pnpm brand:icons`; the icons do not change, because the icon keeps the tower alone
+- [x] 11.3 View the navbar and footer at 1280px and 390px, and the Open Graph image
+
 ## Workflow follow-up
 
 - Commit `_ds/style-guide` changes in the submodule repo first, then bump the submodule pointer in this repo's PR.
