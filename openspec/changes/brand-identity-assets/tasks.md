@@ -70,6 +70,11 @@
 - [x] 11.2 Run `pnpm brand:kit` and `pnpm brand:icons`; the icons do not change, because the icon keeps the tower alone
 - [x] 11.3 View the navbar and footer at 1280px and 390px, and the Open Graph image
 
+## 12. Event placeholder with the logo scene
+
+- [x] 12.1 Draw `event-placeholder.png` from the blue panel of `horizontal.svg` in `scripts/generate-brand-icons.mjs`, with an assertion that the tower stays whole at every card crop
+- [x] 12.2 View the event cards on `/` and `/events` at 1280px and 390px
+
 ## Workflow follow-up
 
 - Commit `_ds/style-guide` changes in the submodule repo first, then bump the submodule pointer in this repo's PR.

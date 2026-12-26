@@ -22,7 +22,7 @@ The site SHALL read its logo SVGs from the `_ds/style-guide` submodule (`assets/
 - **THEN** the response status is 404
 
 ### Requirement: Small-size icon
-Favicons, app icons, the event placeholder and any other place that shows the logo under 60px SHALL use the kit's icon, not the seal, whose lettering blurs at those sizes. The color icon SHALL NOT sit on turquoise, except in the kit's own full-bleed square icon.
+Favicons, app icons and any other place that shows the logo under 60px SHALL use the kit's icon, not the seal, whose lettering blurs at those sizes. The color icon SHALL NOT sit on turquoise, except in the kit's own full-bleed square icon.
 
 #### Scenario: Favicon reads at 16px
 - **WHEN** the favicon is rendered at 16x16
@@ -70,11 +70,11 @@ Every visible surface (logo, footer copyright, email sender name, page titles) S
 - **THEN** there are no matches
 
 ### Requirement: Event image placeholder
-When an event has no image or its image fails to load, the event card SHALL show a placeholder of the logo icon centered on black that is not cropped at any card size. Organizer avatars without a photo SHALL show the logo icon.
+When an event has no image or its image fails to load, the event card SHALL show a placeholder with the scene from the horizontal logo (sun, tower, palms and waves on `#0086ff`) in which the whole tower is visible at any card size. Organizer avatars without a photo SHALL show the logo icon.
 
 #### Scenario: Wide mobile card
 - **WHEN** an event card without an image renders full width on a 412px-wide viewport
-- **THEN** the whole icon is visible, centered on black, with no part cut off
+- **THEN** the whole tower and both palms are visible above the waves
 
 #### Scenario: Broken image URL
 - **WHEN** an event image URL returns 404
