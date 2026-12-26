@@ -109,7 +109,9 @@ pnpm test:e2e
 pnpm exec openspec validate --all --strict
 ```
 
-`pnpm test:e2e` starts the production build from `pnpm build` on port 3100 (or `E2E_PORT`) and runs the Playwright smoke tests, so run `pnpm build` first.
+`pnpm test:e2e` starts the production build from `pnpm build` on port 3100 (or `E2E_PORT`) and runs the Playwright smoke tests, so run `pnpm build` first. The contact form tests use a fake Resend server and never send email.
+
+`pnpm test:live` is different: it sends one real message to the organizers through the live site and checks that it was delivered. The "Contact form delivery" workflow runs it monthly, so you normally don't need to.
 
 ## 🎨 Editing the Style Guide Submodule
 

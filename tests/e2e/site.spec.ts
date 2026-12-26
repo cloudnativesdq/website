@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
-import { existsSync, readFileSync } from "node:fs";
 import { translations } from "../../src/lib/translations";
+import { FAKE_RESEND_URL } from "../../playwright.config";
 
 // Every page renders its main content, has no console errors and no horizontal scroll.
 // External data (OCG, cncf.io, Luma…) can be unavailable in CI, so content checks only rely on
@@ -287,12 +287,11 @@ test("public API endpoints answer JSON", async ({ request }) => {
 test.describe("contact form", () => {
   test.use({ locale: "es-ES" });
   const { es, en } = translations;
-  // The web server also reads .env files, so a local key there counts too.
-  const hasResendKey =
-    !!process.env.RESEND_API_KEY ||
-    [".env", ".env.local", ".env.production", ".env.production.local"].some(
-      (f) => existsSync(f) && /^\s*RESEND_API_KEY\s*=\s*\S/m.test(readFileSync(f, "utf8")),
-    );
+
+  async function sentWith(text: string) {
+    const all: { authorization: string; body: Record<string, unknown> }[] = await (await fetch(`${FAKE_RESEND_URL}/emails`)).json();
+    return all.filter((e) => JSON.stringify(e.body).includes(text));
+  }
 
   async function fillVisible(page: Page, message = "Hola, quiero dar una charla.") {
     await page.getByLabel(es.nameLabel).fill("Ana");
@@ -310,19 +309,40 @@ test.describe("contact form", () => {
     await expect(page.getByRole("button", { name: es.sendButton })).toBeFocused();
   });
 
-  test("a filled honeypot gets success without sending", async ({ page }) => {
-    test.skip(hasResendKey, "a real key would turn a broken honeypot into a real email");
+  test("a valid message reaches Resend as plain text for the organizers", async ({ page }, info) => {
+    const id = `entrega-${info.project.name}-${Date.now()}`;
+    const message = `Hola, soy ${id}.\n<a href="https://evil.example">Verifica tu cuenta</a>`;
     await page.goto("/contact");
-    await fillVisible(page);
+    await fillVisible(page, message);
+    await page.waitForTimeout(3100); // past the minimum fill time
+    await page.getByRole("button", { name: es.sendButton }).click();
+    await expect(page.getByRole("heading", { name: es.successMessage })).toBeVisible();
+
+    const sent = await sentWith(id);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].authorization).toBe("Bearer re_fake");
+    // toEqual also proves there is no html part.
+    expect(sent[0].body).toEqual({
+      from: "Cloud Native Santo Domingo <notificaciones@cloudnativesdq.org>",
+      to: ["organizers@cloudnativesdq.org"],
+      subject: "Nuevo mensaje de contacto de Ana",
+      reply_to: "ana@example.com",
+      text: `Nombre: Ana\nEmail: ana@example.com\n\n${message}`,
+    });
+  });
+
+  test("a filled honeypot gets success without sending", async ({ page }, info) => {
+    const id = `bot-${info.project.name}-${Date.now()}`;
+    await page.goto("/contact");
+    await fillVisible(page, `Hola, soy ${id}.`);
     await page.locator('input[name="hp"]').fill("Bot Inc");
     await page.waitForTimeout(3100); // past the minimum fill time, so only the honeypot can short-circuit
     await page.getByRole("button", { name: es.sendButton }).click();
-    // CI has no RESEND_API_KEY, so a real send would show "unavailable": success proves the short-circuit.
     await expect(page.getByRole("heading", { name: es.successMessage })).toBeVisible();
+    expect(await sentWith(id)).toHaveLength(0);
   });
 
   test("server error codes show translated messages, never server text", async ({ page }) => {
-    test.skip(hasResendKey, "needs RESEND_API_KEY unset, or a valid submit sends real email");
     await page.goto("/contact");
     await page.waitForTimeout(3100); // past the minimum fill time
     await fillVisible(page, "corto");
@@ -332,6 +352,7 @@ test.describe("contact form", () => {
     await page.getByRole("button", { name: /Cambiar idioma|Change language/ }).first().click();
     await expect(page.getByText(en.contactErrors.invalid)).toBeVisible();
 
+    await page.getByLabel(en.nameLabel).fill("RECHAZAR"); // makes the fake Resend answer 403
     await page.getByLabel(en.messageLabel).fill("Hello, I would like to give a talk.");
     await page.getByRole("button", { name: en.sendButton }).click();
     await expect(page.getByText(en.contactErrors.unavailable)).toBeVisible();
