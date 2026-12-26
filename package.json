@@ -13,6 +13,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:e2e": "playwright test",
+    "test:live": "playwright test --config playwright.live.config.ts",
     "dev:setup": "bash scripts/setup.sh",
     "worktree": "bash scripts/worktree.sh",
     "brand:icons": "node scripts/generate-brand-icons.mjs",

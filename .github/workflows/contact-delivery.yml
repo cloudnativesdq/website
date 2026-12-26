@@ -1,0 +1,32 @@
+name: Contact form delivery
+
+# Sends one real "PRUEBA" message through the live contact form and fails if the organizers'
+# mail server does not accept it. ci.yml tests the form against a fake Resend instead.
+on:
+  schedule:
+    - cron: "0 13 1 * *" # the 1st of each month, 9:00 a.m. in Santo Domingo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contact-delivery
+
+jobs:
+  deliver:
+    name: Live form to organizers inbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # version comes from packageManager in package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:live
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
