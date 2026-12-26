@@ -7,7 +7,7 @@ Defines the Cloud Native Santo Domingo logo, its approved variants, where the si
 ## ADDED Requirements
 
 ### Requirement: Logo source
-The site SHALL read its logo SVGs from the `_ds/style-guide` submodule (`assets/logo/`), pinned to a commit on that repository's `main`, and SHALL NOT keep SVG copies. The logo is the round seal with the Torre del Homenaje, its horizontal version and its icon, approved on 2026-12-25. No surface SHALL redraw, recolor, stretch or rotate it. Every raster logo SHALL be generated from those files or from the kit's square icon.
+The site SHALL read its logo SVGs from the `_ds/style-guide` submodule (`assets/logo/`), pinned to a commit on that repository's `main`, and SHALL NOT keep SVG copies. The logo is the round seal with the Torre del Homenaje and a small palm on each side, its horizontal version, and its icon, which shows the tower without palms, approved on 2026-12-26. No surface SHALL redraw, recolor, stretch or rotate it. Every raster logo SHALL be generated from those files or from the kit's square icon.
 
 #### Scenario: One source
 - **WHEN** a reviewer lists the SVG files tracked in this repository

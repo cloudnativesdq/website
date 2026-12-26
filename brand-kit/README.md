@@ -1,7 +1,7 @@
 # Brand kit
 
 Logos, profile pictures, post templates and slide templates for Cloud Native Santo Domingo, in the CNCF colors
-and typeface. The logo is the round seal with the Torre del Homenaje, approved on 2026-12-25.
+and typeface. The logo is the round seal with the Torre del Homenaje and a small palm on each side, approved on 2026-12-26. The icon keeps the tower alone.
 
 The logos come from the `_ds/style-guide` submodule. The rest are copies, and their source is the `cloudnativesdq/brand-kit` repository (private), which also holds the full
 design rules, print files and editable merch. Do not edit the copies: change the source, then run
