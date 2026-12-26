@@ -1,5 +1,5 @@
 // Regenerates every raster brand asset from the style-guide submodule's icon.svg, the logo for sizes under 60px:
-// app icons, favicon and event placeholder. The apple icon is the kit's own full-bleed square icon.
+// app icons and favicon. The event placeholder uses the scene from horizontal.svg. The apple icon is the kit's own full-bleed square icon.
 // Run with `pnpm brand:icons` after bumping the submodule or running `pnpm brand:kit`, then commit the outputs.
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -14,7 +14,11 @@ const ICON_SVG = path('_ds/style-guide/assets/logo/icon.svg');
 const SQUARE_ICON = path('brand-kit/social/foto-perfil.png');
 const PADDING = 0.08; // icon-192/512 and favicon: transparent, 8% padding per side
 const MASKABLE_SCALE = 0.78; // the icon is a disc; it must fit the 80% circle
-const PLACEHOLDER_SCALE = 0.22;
+
+// Event placeholder: the scene from the horizontal logo's blue panel, with the waves repeated to fill the width.
+// Coordinates are the logo's own units. The tower sits at x 101-200, y 70-240.
+const PLACEHOLDER = { width: 1200, height: 800, scale: 1.9, centerX: 150, centerY: 153 };
+const TOWER = { x0: 101, y0: 69.8, x1: 200.2, y1: 240 };
 
 // Render the SVG large and trim it, so sizing works on the visible mark, not the viewBox margins.
 const trimmed = async (file) => sharp(await readFile(file), { density: 72 * 4 }).trim().png().toBuffer();
@@ -53,12 +57,29 @@ function packIco(pngs) {
   return Buffer.concat([header, ...pngs.map((p) => p.data)]);
 }
 
+async function eventPlaceholder() {
+  const logo = await readFile(path('_ds/style-guide/assets/logo/horizontal.svg'), 'utf8');
+  const sun = logo.match(/<circle [^>]*\/>/)?.[0];
+  const scene = logo.match(/<g clip-path="url\(#sdq7-mark\)">(.*?)<\/g>/s)?.[1];
+  const paths = scene?.match(/<path [^>]*\/>/g) ?? [];
+  assert.ok(sun && paths.length === 7, 'horizontal.svg: the panel changed, update eventPlaceholder()');
+  const [landmarks, waves] = [paths.slice(0, 4).join(''), paths.slice(4)];
+  const { width, height, scale, centerX, centerY } = PLACEHOLDER;
+  const [w, h] = [width / scale, height / scale];
+  // One wave path is 300 units wide, so three copies cover the image.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${centerX - w / 2} ${centerY - h / 2} ${w} ${h}">
+    <rect x="-300" y="-300" width="900" height="900" fill="#0086ff"/>${sun}${landmarks}
+    ${waves.map((wave) => [-300, 0, 300].map((x) => `<g stroke-linecap="round" transform="translate(${x} 0)">${wave}</g>`).join('')).join('')}
+    <rect x="-300" y="285" width="900" height="300" fill="${BLACK}"/></svg>`;
+  return sharp(Buffer.from(svg)).removeAlpha().png().toBuffer();
+}
+
 const icoSizes = [16, 32, 48];
 const outputs = {
   'public/brand/icon-192.png': await transparent(192),
   'public/brand/icon-512.png': await transparent(512),
   'public/brand/icon-maskable-512.png': await icon(512, 512, MASKABLE_SCALE, BLACK),
-  'public/brand/event-placeholder.png': await icon(1200, 800, PLACEHOLDER_SCALE, BLACK),
+  'public/brand/event-placeholder.png': await eventPlaceholder(),
   'public/brand/apple-icon.png': await sharp(SQUARE_ICON).resize(180, 180).removeAlpha().png().toBuffer(),
   'src/app/favicon.ico': packIco(
     await Promise.all(icoSizes.map(async (size) => ({ size, data: await transparent(size) }))),
@@ -111,14 +132,14 @@ if (apple.info.channels === 4) {
 }
 
 // object-cover crops the centre: from a tall desktop card (~1:2) to the widest phone card (~3.5:1).
-const placeholder = await markBox('public/brand/event-placeholder.png');
+// The whole tower must survive every one; the palms and sun may reach past the narrowest.
 for (const ratio of [0.5, 1, 16 / 9, 3, 3.5]) {
-  const w = Math.min(placeholder.width, placeholder.height * ratio);
-  const h = Math.min(placeholder.height, placeholder.width / ratio);
-  const [cx0, cy0] = [(placeholder.width - w) / 2, (placeholder.height - h) / 2];
+  const { width, height, scale, centerX, centerY } = PLACEHOLDER;
+  const w = Math.min(width, height * ratio) / scale / 2;
+  const h = Math.min(height, width / ratio) / scale / 2;
   assert.ok(
-    placeholder.x0 >= cx0 && placeholder.x1 <= cx0 + w && placeholder.y0 >= cy0 && placeholder.y1 <= cy0 + h,
-    `event-placeholder.png: mark cut off by a centered ${ratio.toFixed(2)}:1 crop`,
+    TOWER.x0 >= centerX - w && TOWER.x1 <= centerX + w && TOWER.y0 >= centerY - h && TOWER.y1 <= centerY + h,
+    `event-placeholder.png: tower cut off by a centered ${ratio.toFixed(2)}:1 crop`,
   );
 }
 
