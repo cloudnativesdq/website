@@ -31,6 +31,12 @@
 
 - [x] 6.1 Replace the mark and name with the submodule's `horizontal.svg` and remove the faint mark; view the home image and an inner image, and the e2e size and weight checks pass
 
+## 7. Kit colors and typeface
+
+- [x] 7.1 Redraw `src/lib/og-image.tsx` on white with the kit's colors, art and Clarity City; read the fonts from `brand-kit/fonts/` and delete `src/lib/og-fonts/`
+- [x] 7.2 Set `theme-color` and the manifest colors to the kit's black and white (see `app-icons` in `brand-identity-assets`)
+- [x] 7.3 View all ten images: no title touches the art or the waves, and each is under 300KB
+
 ## Workflow follow-up
 
 - After production deploy, re-scrape `/` and `/events` in the Facebook Sharing Debugger and LinkedIn Post Inspector to clear cached previews.

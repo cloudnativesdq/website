@@ -7,27 +7,35 @@ import type { ReactElement } from 'react';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const NAVY = '#090d16';
-const CYAN = '#0ea8e6';
-// Static instances: Satori's font parser throws on the variable files in _ds/style-guide.
-const [spaceGroteskBold, interRegular, interSemiBold, logoSvg, photoSrc] = await Promise.all([
-  readFile(join(process.cwd(), 'src/lib/og-fonts/SpaceGrotesk-Bold.ttf')),
-  readFile(join(process.cwd(), 'src/lib/og-fonts/Inter-Regular.ttf')),
-  readFile(join(process.cwd(), 'src/lib/og-fonts/Inter-SemiBold.ttf')),
-  readFile(join(process.cwd(), '_ds/style-guide/assets/logo/horizontal.svg')),
-  readFile(join(process.cwd(), 'public/images/gallery/drive-153gkemtahu2.jpg')),
+// The brand kit's colors: brand-kit/README.md.
+const BLACK = '#000000';
+const WHITE = '#ffffff';
+const BLUE = '#0086ff';
+const TURQUOISE = '#93eaff';
+
+const read = (path: string) => readFile(join(process.cwd(), path));
+// og-art/ is the kit's LinkedIn event cover (brand-kit/social/plantillas.html, piece 7) with the waves recolored for white.
+const [bold, regular, semiBold, logoSvg, sceneSvg, wavesSvg, photoSrc] = await Promise.all([
+  read('brand-kit/fonts/ClarityCity-Bold.ttf'),
+  read('brand-kit/fonts/ClarityCity-Regular.ttf'),
+  read('brand-kit/fonts/ClarityCity-SemiBold.ttf'),
+  read('_ds/style-guide/assets/logo/horizontal.svg'),
+  read('src/lib/og-art/scene.svg'),
+  read('src/lib/og-art/waves.svg'),
+  read('public/images/gallery/drive-153gkemtahu2.jpg'),
 ]);
 
 const fonts = [
-  { name: 'Space Grotesk', data: spaceGroteskBold, weight: 700 as const, style: 'normal' as const },
-  { name: 'Inter', data: interRegular, weight: 400 as const, style: 'normal' as const },
-  { name: 'Inter', data: interSemiBold, weight: 600 as const, style: 'normal' as const },
+  { name: 'Clarity City', data: bold, weight: 700 as const, style: 'normal' as const },
+  { name: 'Clarity City', data: regular, weight: 400 as const, style: 'normal' as const },
+  { name: 'Clarity City', data: semiBold, weight: 600 as const, style: 'normal' as const },
 ];
 
-const logo = `data:image/svg+xml;base64,${logoSvg.toString('base64')}`;
+const svgUrl = (svg: Buffer) => `data:image/svg+xml;base64,${svg.toString('base64')}`;
+const layer = (svg: Buffer) => <img src={svgUrl(svg)} {...size} alt="" style={{ position: 'absolute', left: 0, top: 0 }} />;
 
-// Crop the photo to the right panel (600x630), focused near 72% 30% like the mockup's background-position.
-const PHOTO = { width: 600, height: 630 };
+// Crop the photo to the arch, focused on the group's faces.
+const PHOTO = { width: 520, height: 590 };
 const photo = await (async () => {
   const { width = 0, height = 0 } = await sharp(photoSrc).metadata();
   const scale = Math.max(PHOTO.width / width, PHOTO.height / height);
@@ -46,63 +54,44 @@ const photo = await (async () => {
 })();
 
 // The logo already carries the community name. Its viewBox is 940x300.
-const brand = <img src={logo} width={282} height={90} alt="" />;
-
-// Cyan, ultramarine and vermillion with navy gaps so ultramarine and vermillion never touch.
-const strip = (
-  <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 8, display: 'flex' }}>
-    {[
-      [CYAN, '80%'],
-      [NAVY, '1%'],
-      ['#002d72', '9%'],
-      [NAVY, '1%'],
-      ['#ce1126', '9%'],
-    ].map(([background, width], i) => (
-      <div key={i} style={{ background, width, height: 8 }} />
-    ))}
-  </div>
-);
+const brand = <img src={svgUrl(logoSvg)} width={263} height={84} alt="" />;
 
 const column = (width: number, children: ReactElement[]) => (
   <div
     style={{
       position: 'absolute',
-      left: 72,
-      top: 0,
-      bottom: 0,
+      left: 64,
+      top: 52,
       width,
       display: 'flex',
       flexDirection: 'column',
-      justifyContent: 'center',
-      gap: 24,
+      alignItems: 'flex-start',
+      color: BLACK,
+      fontFamily: 'Clarity City',
     }}
   >
     {children}
   </div>
 );
 
-const headline = (fontSize: number) => ({
-  fontFamily: 'Space Grotesk',
-  fontWeight: 700,
-  fontSize,
-  lineHeight: 1.02,
-  letterSpacing: -0.035 * fontSize,
-  color: '#fff',
-});
+const headline = { fontWeight: 700, fontSize: 56, lineHeight: 1.08, letterSpacing: -1 };
 
-const subline = { fontFamily: 'Inter', fontWeight: 400, fontSize: 24, color: '#8992a6' };
+// Sits on the black wave.
+const url = (path: string) => (
+  <div style={{ position: 'absolute', left: 64, bottom: 24, fontFamily: 'Clarity City', fontWeight: 600, fontSize: 28, color: WHITE }}>
+    {`cloudnativesdq.org${path}`}
+  </div>
+);
 
 async function render(body: ReactElement): Promise<Response> {
   const raw = new ImageResponse(
-    <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', overflow: 'hidden', background: NAVY }}>
+    <div style={{ width: '100%', height: '100%', display: 'flex', position: 'relative', overflow: 'hidden', background: WHITE }}>
       {body}
-      {strip}
     </div>,
     { ...size, fonts },
   );
   const png = await sharp(Buffer.from(await raw.arrayBuffer()))
-    // quality 100, not 80: at 80 the flat inner images drop to so few colours that the logo's
-    // turquoise turns grey and ultramarine drifts. Home already uses the full 256 and is unchanged (~237KB).
+    // quality 100, not 80: at 80 the flat images drop to so few colors that the brand colors drift.
     .png({ palette: true, quality: 100, effort: 10 })
     .toBuffer();
   return new Response(new Uint8Array(png), { headers: { 'content-type': contentType } });
@@ -111,27 +100,32 @@ async function render(body: ReactElement): Promise<Response> {
 export function renderHomeImage(): Promise<Response> {
   return render(
     <>
-      <img src={photo} width={600} height={630} alt="" style={{ position: 'absolute', left: 600, top: 0, objectFit: 'cover' }} />
       <div
         style={{
           position: 'absolute',
-          left: 600,
-          top: 0,
-          width: 600,
-          height: 630,
-          backgroundImage: `linear-gradient(90deg, ${NAVY} 0%, rgba(9,13,22,0) 22%)`,
+          left: 624,
+          top: 40,
+          display: 'flex',
+          overflow: 'hidden',
+          border: `12px solid ${BLACK}`,
+          borderRadius: '272px 272px 0 0',
         }}
-      />
+      >
+        <img src={photo} {...PHOTO} alt="" />
+      </div>
+      {layer(wavesSvg)}
       {column(540, [
         <div key="b" style={{ display: 'flex' }}>{brand}</div>,
-        // U+00A0 binds "de RD" so "RD" never sits alone on the last line.
-        <div key="h" style={{ ...headline(60), display: 'flex', flexWrap: 'wrap' }}>
-          <span>La comunidad&nbsp;</span>
-          <span style={{ color: CYAN }}>Cloud Native</span>
-          <span>&nbsp;de{' '}RD</span>
+        <div key="h" style={{ ...headline, fontSize: 64, display: 'flex', flexDirection: 'column', marginTop: 28 }}>
+          <span>La comunidad</span>
+          <span style={{ color: BLUE }}>Cloud Native</span>
+          <span>de RD</span>
         </div>,
-        <div key="p" style={subline}>Meetups, charlas y networking sobre Kubernetes y el ecosistema CNCF.</div>,
+        <div key="p" style={{ fontWeight: 400, fontSize: 26, lineHeight: 1.3, marginTop: 14 }}>
+          Meetups, charlas y networking sobre Kubernetes y el ecosistema CNCF.
+        </div>,
       ])}
+      {url('')}
     </>,
   );
 }
@@ -139,30 +133,20 @@ export function renderHomeImage(): Promise<Response> {
 export function renderPageImage({ eyebrow, title, path }: { eyebrow: string; title: string; path: string }): Promise<Response> {
   return render(
     <>
-      <div
-        style={{
-          position: 'absolute',
-          // The mockup's radial-gradient(600px 400px at 0 0), which Satori misreads. A farthest-corner
-          // ellipse in a 600x400 box has radii 600√2 x 400√2, so ending at 70.7% gives radii 600 x 400.
-          left: 0,
-          top: 0,
-          width: 600,
-          height: 400,
-          backgroundImage: 'radial-gradient(ellipse at 0 0, rgba(14,168,230,.18) 0%, rgba(14,168,230,0) 70.7%)',
-        }}
-      />
-      {column(1000, [
+      {layer(sceneSvg)}
+      {layer(wavesSvg)}
+      {column(540, [
         <div key="b" style={{ display: 'flex' }}>{brand}</div>,
         <div
           key="e"
-          style={{ fontFamily: 'Inter', fontWeight: 600, fontSize: 18, letterSpacing: 2.52, textTransform: 'uppercase', color: CYAN }}
+          style={{ marginTop: 32, padding: '8px 16px', background: TURQUOISE, fontWeight: 600, fontSize: 24, letterSpacing: 1.5, textTransform: 'uppercase' }}
         >
           {eyebrow}
         </div>,
         // Bind one- and two-letter words to the next word so none ends a line ("meetups y / charlas").
-        <div key="t" style={headline(84)}>{title.replace(/(?<=^|\s)(\S{1,2}) /g, '$1 ')}</div>,
-        <div key="p" style={subline}>{`cloudnativesdq.org${path}`}</div>,
+        <div key="t" style={{ ...headline, marginTop: 16 }}>{title.replace(/(?<=^|\s)(\S{1,2}) /g, '$1\u00a0')}</div>,
       ])}
+      {url(path)}
     </>,
   );
 }

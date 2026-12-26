@@ -55,7 +55,8 @@ Install it before editing the slide template, or PowerPoint will substitute anot
 | Pink | `#d62293` | Small details only |
 | Stone | `#e5e5e5` | Quiet backgrounds, borders |
 
-The website keeps its own colors and fonts for now (`_ds/style-guide`).
+The website's pages keep their own colors and fonts for now (`_ds/style-guide`). Its share images, browser theme color and
+web app manifest use the kit's.
 
 ## Rules
 
