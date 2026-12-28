@@ -54,17 +54,25 @@ jobs:
     steps:
       - name: Merge or report
         env:
-          # Optional fine-grained PAT (Contents, Pull requests and Workflows: read and write) so GitHub
-          # Actions updates can be merged too; GITHUB_TOKEN can't change .github/workflows.
-          GH_TOKEN: ${{ secrets.DEPENDABOT_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Optional fine-grained PAT (Contents, Pull requests and Workflows: read and write), used only
+          # to merge GitHub Actions updates; GITHUB_TOKEN can't change .github/workflows.
+          WORKFLOWS_TOKEN: ${{ secrets.DEPENDABOT_MERGE_TOKEN }}
         run: |
           pr=$(gh pr list --state open --head "${{ github.event.workflow_run.head_branch }}" --json number --jq '.[0].number')
           [ -n "$pr" ] || exit 0
           if [ "${{ github.event.workflow_run.conclusion }}" = "success" ]; then
             if gh pr view "$pr" --json labels --jq '.labels[].name' | grep -qx automerge; then
-              # Without DEPENDABOT_MERGE_TOKEN, workflow-file changes (GitHub Actions bumps) can't be merged.
-              gh pr merge "$pr" --squash --delete-branch || gh pr comment "$pr" --body \
-                "@$MAINTAINER CI passed but this PR could not be merged automatically (updates to workflow files need the DEPENDABOT_MERGE_TOKEN secret). Merge it manually."
+              files=$(gh pr view "$pr" --json files --jq '.files[].path')
+              token=$GH_TOKEN
+              if grep -q '^\.github/workflows/' <<<"$files"; then
+                token=${WORKFLOWS_TOKEN:-$GH_TOKEN}
+              fi
+              if ! output=$(GH_TOKEN=$token gh pr merge "$pr" --squash --delete-branch 2>&1); then
+                echo "$output"
+                echo "::error::Could not merge #$pr"
+                gh pr comment "$pr" --body "@$MAINTAINER CI passed but the automatic merge failed: \`$output\`. If this PR changes workflow files, check that DEPENDABOT_MERGE_TOKEN is set, not expired, and has Contents, Pull requests and Workflows write access."
+                exit 1
+              fi
             fi
           elif [ "${{ github.event.workflow_run.conclusion }}" = "failure" ]; then
             gh pr comment "$pr" --body "@$MAINTAINER CI failed on this dependency update, so it was not merged: ${{ github.event.workflow_run.html_url }}"
